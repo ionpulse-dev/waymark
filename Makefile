@@ -63,7 +63,7 @@ app-test: ## Menu bar app: unit and integration tests (macOS, builds waymark fir
 app: ## Menu bar app: build apps/macos/build/WaymarkBar.app (macOS)
 	@bash scripts/macos-app.sh
 
-spec-check: ## Check the spec folders against INDEX.md
+spec-check: ## Check the spec folders and links
 	@bash scripts/spec-check.sh
 
 run: ## Start the server on a sample memory repository

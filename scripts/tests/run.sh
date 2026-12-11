@@ -81,13 +81,13 @@ fi
 
 # spec-check detects problems on a temporary copy
 tmp=$(mktemp -d)
-mkdir -p "$tmp/specs" && cp -R specs/features specs/foundation specs/INDEX.md specs/PROJECT.md specs/WORKFLOW.md "$tmp/specs/" && cp -R docs standard "$tmp/" && cp README.md AGENTS.md LICENSE "$tmp/" 2>/dev/null
+mkdir -p "$tmp/specs" && cp -R specs/features specs/foundation specs/PROJECT.md "$tmp/specs/" && cp -R docs standard "$tmp/" && cp README.md AGENTS.md LICENSE "$tmp/" 2>/dev/null
 if bash scripts/spec-check.sh "$tmp" >/dev/null 2>&1; then
-  rm "$tmp/specs/foundation/document-format/tasks.md"
+  rm "$tmp/specs/foundation/document-format/plan.md"
   bash scripts/spec-check.sh "$tmp" >/dev/null 2>&1 && bad "spec-check fails on a missing file" || ok "spec-check fails on a missing file"
-  cp specs/foundation/document-format/tasks.md "$tmp/specs/foundation/document-format/tasks.md"
-  sed 's/^status: .*/status: blocked/' "$tmp/specs/foundation/document-format/requirements.md" > "$tmp/req.new" && mv "$tmp/req.new" "$tmp/specs/foundation/document-format/requirements.md"
-  bash scripts/spec-check.sh "$tmp" >/dev/null 2>&1 && bad "spec-check fails on a status mismatch" || ok "spec-check fails on a status mismatch"
+  cp specs/foundation/document-format/plan.md "$tmp/specs/foundation/document-format/plan.md"
+  touch "$tmp/specs/foundation/document-format/tasks.md"
+  bash scripts/spec-check.sh "$tmp" >/dev/null 2>&1 && bad "spec-check fails on obsolete tasks.md" || ok "spec-check fails on obsolete tasks.md"
 else
   echo "  skip spec-check tests: the repository does not pass spec-check yet"
 fi

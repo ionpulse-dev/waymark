@@ -122,7 +122,7 @@
 
 - A result carries the limits that `waymark` read at the start of the call, before its pull. A change of the shared settings shows from the next call. The app uses the limits of the last result, so the Undo button follows one poll later. An undo in between still gets the refusal of `waymark`.
 - The elicitation capability is announced as `{"form": {}}`. `waymark` accepts it (test A16).
-- Two `waymark` bugs that the tests found are in [git-sync/todo.md](../../foundation/git-sync/todo.md). Neither blocks the app.
+- Two `waymark` bugs that the tests found are tracked as follow-up issues (formerly in `git-sync/todo.md`). Neither blocks the app.
 
 ## "Behind" stays until `status` reports a good fetch — 2026-11-17
 

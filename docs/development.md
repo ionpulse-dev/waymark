@@ -1,6 +1,6 @@
 # Development
 
-waymark is built and tested on macOS with Apple silicon and on Linux (x86_64 and arm64). The work follows the spec-driven process in [specs/WORKFLOW.md](../specs/WORKFLOW.md).
+waymark is built and tested on macOS with Apple silicon and on Linux (x86_64 and arm64). The work follows the spec-driven process in [AGENTS.md](../AGENTS.md) and `.agents/skills/sdd-workflow/SKILL.md`.
 
 <br/>
 
